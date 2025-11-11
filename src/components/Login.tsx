@@ -2,12 +2,16 @@ import React, { useState } from 'react'
 import './Login.css'
 import Header from './Header'
 
-const Login: React.FC = () => {
+interface LoginProps {
+  onNavigateToRegister: () => void
+}
+
+const Login: React.FC<LoginProps> = ({ onNavigateToRegister }) => {
   const [showPassword, setShowPassword] = useState(false)
 
   return (
     <div className="login-page">
-      <Header />
+      <Header currentPage="login" onNavigateToRegister={onNavigateToRegister} />
 
       <main className="login-grid">
         <section className="left">
@@ -51,7 +55,7 @@ const Login: React.FC = () => {
 
           <button className="cta-btn" aria-label="Login">Login</button>
 
-          <p className="small muted">Don't have an account? <a>Register</a></p>
+          <p className="small muted">Don't have an account? <a onClick={onNavigateToRegister} style={{ cursor: 'pointer' }}>Register</a></p>
         </section>
 
         <section className="right">

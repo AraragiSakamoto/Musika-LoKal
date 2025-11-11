@@ -122,6 +122,17 @@
   transform: translateY(0);
 }
 
+/* Active state for navigation buttons */
+.btn-primary.active{
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.btn-secondary.active{
+  opacity: 0.8;
+  pointer-events: none;
+}
+
 /* Responsive */
 @media (max-width:920px){
   .site-header{
