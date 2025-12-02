@@ -475,6 +475,58 @@
   color: var(--accent);
 }
 
+/* Modal styles for Privacy Policy & Terms */
+.modal-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+  padding: 24px;
+}
+
+.modal{
+  width: 100%;
+  max-width: 760px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+  overflow: hidden;
+}
+
+.modal-header{
+  padding: 20px 24px;
+  border-bottom: 1px solid #eee;
+}
+
+.modal-header h3{ margin: 0; font-size: 18px; }
+
+.modal-body{
+  padding: 18px 24px;
+  max-height: 420px;
+  overflow: auto;
+}
+
+.policy-scroll h4{ margin-top: 8px; }
+.policy-scroll p{ color: #444; line-height:1.6 }
+
+.modal-checkbox{ display:flex; gap:12px; align-items:center; margin-top:12px; }
+.modal-checkbox input{ width:18px; height:18px }
+.modal-checkbox span{ font-size:14px; color:#333 }
+
+.modal-actions{
+  padding: 16px 24px;
+  display:flex;
+  gap:12px;
+  justify-content:flex-end;
+  border-top: 1px solid #f2f2f2;
+}
+
+.modal .btn-secondary{ background: #fff }
+.modal .cta-btn[disabled]{ opacity: 0.5; pointer-events: none }
+
 /* Responsive Design */
 @media (max-width: 1400px) {
   .register-left, .register-right {

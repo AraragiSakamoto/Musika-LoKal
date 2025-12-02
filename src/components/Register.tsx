@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import './Register.css'
-import Header from './Header'
 import ProgressBar from './ProgressBar'
 
 interface RegisterProps {
@@ -13,6 +12,8 @@ const Register: React.FC<RegisterProps> = ({ onNavigateToLogin }) => {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
   const [selectedUserType, setSelectedUserType] = useState<string[]>([])
   const [selectedGenres, setSelectedGenres] = useState<string[]>([])
+  const [showAgreementModal, setShowAgreementModal] = useState(false)
+  const [hasAgreed, setHasAgreed] = useState(false)
 
   const totalSteps = 5
 
@@ -40,7 +41,6 @@ const Register: React.FC<RegisterProps> = ({ onNavigateToLogin }) => {
 
   return (
     <div className="register-page">
-      <Header currentPage="register" onNavigateToLogin={onNavigateToLogin} />
 
       <main className="register-grid">
         <section className="register-left">
@@ -137,7 +137,7 @@ const Register: React.FC<RegisterProps> = ({ onNavigateToLogin }) => {
               </label>
 
               <p className="terms-text">
-                By signing up, you agree to our <a href="#">privacy policy</a> and <a href="#">terms of service</a>
+                By signing up, you agree to our <a onClick={() => setShowAgreementModal(true)} style={{ cursor: 'pointer' }}>privacy policy</a> and <a onClick={() => setShowAgreementModal(true)} style={{ cursor: 'pointer' }}>terms of service</a>
               </p>
 
               <button className="cta-btn" onClick={handleNext}>Next</button>
@@ -281,12 +281,65 @@ const Register: React.FC<RegisterProps> = ({ onNavigateToLogin }) => {
 
               <div className="button-group">
                 <button className="btn-secondary" onClick={handleBack}>Back</button>
-                <button className="cta-btn">Finish</button>
+                <button className="cta-btn" onClick={() => setShowAgreementModal(true)}>Finish</button>
               </div>
             </div>
           )}
         </section>
       </main>
+
+      {showAgreementModal && (
+        <div className="modal-overlay" role="dialog" aria-modal="true">
+          <div className="modal">
+            <header className="modal-header">
+              <h3>Privacy Policy & Terms of Service</h3>
+            </header>
+
+            <div className="modal-body">
+              <p>
+                Welcome to Musika Lokal. Before creating your account, please review and accept our Privacy Policy and Terms of Service.
+              </p>
+
+              <div className="policy-scroll">
+                <h4>Privacy Policy (summary)</h4>
+                <p>
+                  We collect basic account and profile information (email, display name, profile images) to provide the service. We
+                  may process verification documents to confirm identity. We retain data to provide the service and comply with legal
+                  obligations. We never sell your personal data to third parties. For data deletion requests, contact support.
+                </p>
+
+                <h4>Terms of Service (summary)</h4>
+                <p>
+                  By using Musika Lokal you agree to follow community guidelines, provide accurate information, and not use the
+                  platform for unlawful activity. Violation of the rules may result in suspension. Musika Lokal provides the service
+                  "as-is" and limits liability as detailed in the full terms.
+                </p>
+              </div>
+
+              <label className="modal-checkbox">
+                <input type="checkbox" checked={hasAgreed} onChange={e => setHasAgreed(e.target.checked)} />
+                <span>I have read and agree to the Privacy Policy and Terms of Service</span>
+              </label>
+            </div>
+
+            <div className="modal-actions">
+              <button className="btn-secondary" onClick={() => setShowAgreementModal(false)}>Cancel</button>
+              <button
+                className="cta-btn"
+                onClick={() => {
+                  if (!hasAgreed) return
+                  setShowAgreementModal(false)
+                  // proceed with final registration action — here we navigate to login
+                  onNavigateToLogin()
+                }}
+                disabled={!hasAgreed}
+              >
+                I Agree & Create Account
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

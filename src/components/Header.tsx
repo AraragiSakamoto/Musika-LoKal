@@ -2,12 +2,14 @@ import React from 'react'
 import './Header.css'
 
 interface HeaderProps {
-  currentPage?: 'login' | 'register'
+  currentPage?: 'home' | 'login' | 'register' | 'discover'
   onNavigateToLogin?: () => void
   onNavigateToRegister?: () => void
+  onNavigateToHome?: () => void
+  onNavigateToDiscover?: () => void
 }
 
-const Header: React.FC<HeaderProps> = ({ currentPage, onNavigateToLogin, onNavigateToRegister }) => {
+const Header: React.FC<HeaderProps> = ({ currentPage, onNavigateToLogin, onNavigateToRegister, onNavigateToHome, onNavigateToDiscover }) => {
   return (
     <header className="site-header">
       <div className="brand">
@@ -15,8 +17,8 @@ const Header: React.FC<HeaderProps> = ({ currentPage, onNavigateToLogin, onNavig
         <span className="brand-text">Musika Lokal</span>
       </div>
       <nav className="header-nav">
-        <a className="nav-link">Home</a>
-        <a className="nav-link">Discover</a>
+        <a className="nav-link" onClick={onNavigateToHome}>Home</a>
+        <a className={`nav-link ${currentPage === 'discover' ? 'active' : ''}`} onClick={onNavigateToDiscover}>Discover</a>
         <a className="nav-link">Book</a>
         <a className="nav-link">Manage</a>
         <div className="nav-actions">

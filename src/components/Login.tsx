@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import './Login.css'
-import Header from './Header'
 
 interface LoginProps {
   onNavigateToRegister: () => void
@@ -11,7 +10,6 @@ const Login: React.FC<LoginProps> = ({ onNavigateToRegister }) => {
 
   return (
     <div className="login-page">
-      <Header currentPage="login" onNavigateToRegister={onNavigateToRegister} />
 
       <main className="login-grid">
         <section className="left">

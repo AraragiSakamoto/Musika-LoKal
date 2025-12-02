@@ -14,23 +14,24 @@
   transition: all 0.3s ease;
   width:100%;
   box-sizing:border-box;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
 }
 
 .brand{
   display: flex;
   align-items: center;
   gap: 10px;
-  font-weight:700;
-  font-size:20px;
-  letter-spacing:-0.03em;
-  color: #111827;
+  font-weight:800;
+  font-size:22px;
+  letter-spacing:0.6px;
+  color: #0f1720;
   cursor: pointer;
   user-select: none;
 }
 
 .brand-icon{
-  font-size: 24px;
-  filter: drop-shadow(0 2px 4px rgba(20,209,189,0.3));
+  font-size: 26px;
+  filter: drop-shadow(0 3px 6px rgba(20,209,189,0.25));
 }
 
 .brand-text{
@@ -38,11 +39,14 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  font-size:16px;
+  text-transform:uppercase;
+  letter-spacing:1.6px;
 }
 
 .header-nav{
   display:flex;
-  gap:36px;
+  gap:28px;
   align-items:center;
 }
 
@@ -50,15 +54,17 @@
   color:#6b7280;
   text-decoration:none;
   font-size:15px;
-  font-weight:500;
+  font-weight:600;
   cursor:pointer;
-  transition: all 0.2s ease;
+  transition: all 0.18s ease;
   position: relative;
-  padding: 8px 0;
+  padding: 8px 12px;
+  border-radius:8px;
 }
 
 .nav-link:hover{
-  color:#111827;
+  color:#042018;
+  background: rgba(20,209,189,0.04);
 }
 
 .nav-link::after{
@@ -79,15 +85,15 @@
 .nav-actions{
   display: flex;
   gap: 12px;
-  margin-left: 16px;
+  margin-left: 32px;
 }
 
 .btn-secondary,
 .btn-primary{
-  padding: 8px 20px;
-  border-radius: 8px;
+  padding: 10px 22px;
+  border-radius: 12px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
   border: none;
@@ -95,9 +101,10 @@
 }
 
 .btn-secondary{
-  background: transparent;
-  border: 1.5px solid rgba(0,0,0,0.1);
+  background: #fff;
+  border: 1.5px solid rgba(15,23,36,0.06);
   color: #374151;
+  box-shadow: 0 1px 2px rgba(16,24,40,0.04);
 }
 
 .btn-secondary:hover{
@@ -109,7 +116,7 @@
 .btn-primary{
   background: linear-gradient(135deg, #14d1bd 0%, #00b894 100%);
   color: #042018;
-  box-shadow: 0 2px 8px rgba(20,209,189,0.25);
+  box-shadow: 0 6px 18px rgba(20,209,189,0.18);
 }
 
 .btn-primary:hover{
@@ -139,18 +146,18 @@
     padding:14px 24px;
   }
   .header-nav{
-    gap:20px;
+    gap:14px;
   }
   .nav-link{
     font-size: 14px;
   }
   .nav-actions{
     gap: 8px;
-    margin-left: 8px;
+    margin-left: 12px;
   }
   .btn-secondary,
   .btn-primary{
-    padding: 6px 14px;
+    padding: 8px 14px;
     font-size: 13px;
   }
 }
